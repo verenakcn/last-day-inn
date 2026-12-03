@@ -1,6 +1,6 @@
 # The Last Day Inn
 
-A tiny text mystery set in a time loop, built to test one question: **after the first reset, do players want to try again?**
+A tiny time-loop mystery you can play in a browser or in the terminal, built to test one question: **after the first reset, do players want to try again?**
 
 - **The game:** 3 rooms, 2 characters, 5 clues, 8 actions a day. The innkeeper wished today would never end, and the clock made it so.
 - **My role:** solo, over two days. I wrote the story and chose its key lines (the note, the photo, Mira's pie lines); Claude drafted the rest of the dialogue, marked as drafts in `world.json`, and wrote the engine.
@@ -11,9 +11,11 @@ A tiny text mystery set in a time loop, built to test one question: **after the 
 
 ## What it looks like
 
-![The reveal: show Mira the old photo, wait by the clock until midnight, wake up, and she remembers](docs/reveal.gif)
+![The reveal in the browser: find the old photo, show it to Mira, wait by the clock until midnight, wake up, and she remembers](docs/reveal-browser.gif)
 
-Gameplay, trimmed to the reveal (18s). At the reveal, the player should think "Wait… I think I figured out how this world works", not "This AI is clever."
+The browser version, built for human playtests: the art shows the place and the people, so there's less to read. Trimmed to the reveal (28s). At the reveal, the player should think "Wait… I think I figured out how this world works", not "This AI is clever."
+
+The browser and terminal versions run the same engine and `world.json`, so the story and rules are identical; only the screen differs.
 
 ## The design
 
@@ -40,8 +42,12 @@ flowchart LR
 
 - The playtest agent is Gemini 3.1 Flash-Lite, with a curious and an escape persona, each with the journal on and off.
 - It gets the same text as a player through one `observe()` / `actions()` / `act()` interface; only its menu isn't grouped. It never sees `world.json`, the design doc, CLAUDE.md or the DEVLOG.
-- 40 unit tests and a `--dry-run` (fake model, 0 API calls) check changes.
+- 49 unit tests and a `--dry-run` (fake model, 0 API calls) check changes.
 - API use so far: 446 recorded model calls (retries not counted) and about 1.2 M input and 16 K output tokens (estimated). No Claude calls.
+
+![The reveal in the terminal: show Mira the old photo, wait by the clock until midnight, wake up, and she remembers](docs/reveal.gif)
+
+What the AI playtester sees: the same game as plain text, through the same `observe()` / `actions()` / `act()` interface. Trimmed to the reveal (18s).
 
 ## What changed after testing
 
@@ -117,4 +123,4 @@ python3 agent.py --all          # 4 live runs + aggregate report
 python3 agent.py --interview reports/<run>.json questions.txt   # questions.txt: one per line
 ```
 
-All agent options are at the top of [agent.py](agent.py); every game logs to `logs/`. To re-record the GIF, run `brew install vhs`, then `vhs docs/reveal.tape`.
+All agent options are at the top of [agent.py](agent.py); every game logs to `logs/`. To re-record the terminal GIF, run `brew install vhs`, then `vhs docs/reveal.tape`.
