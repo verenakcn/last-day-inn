@@ -185,19 +185,33 @@ Resolved gaps in this brief and changes from playtests. Full log with reasons: t
 
 UI work follows docs/ui-handoff.md. This brief and world.json win on story, rules and text.
 
-Still out of scope: Unity. Free-text input (except the end-screen answer). Player-facing AI (until §11). More than 3 loops. A full ending. Public web demo.
+Still out of scope: Unity. Free-text input (except the end-screen answer) and player-facing AI, until V2 (§11). More than 3 loops. A full ending. Public web demo.
 
-## 11. Next phase: AI experiment
+## 11. Next phase: V2, talk to Mira freely (revised 2026-12-07)
 
-**Hypothesis:** the combinations of Evidence × Character × World State × Player History outgrow what hand-authored branching can cover. AI can generate a sensible reaction for each combination within designer-defined constraints, without ever changing the ground truth in `world.json`.
+Replaces the 2026-11-02/04 plan ("she reacts, then remembers"). The README's V2 section is the public version; this is the working brief.
 
-**Measure:** compare the rule-based and AI versions on how often players judge NPC reactions as sensible and useful, and how many hypotheses players actively test. The playtest agent also checks AI output against `world.json` for leaked or invented facts.
+**Question:** can a character you talk to freely open up new ways to investigate, while the mystery stays fair?
 
-**Plan (planned 2026-11-02, revised 2026-11-04):** two steps, Mira only. `world.json` stays the truth.
-- **Step 1, she reacts:** Show → Mira replies through an LLM limited by `world.json`: her knowledge, what she must not reveal, and a list of allowed hint ids. The engine checks the hint id and banned words, and uses the written reaction if the check fails. The playtest agent reports leaks and invented facts.
-- **Step 2, she remembers:** if Mira was in the Lobby at midnight, her next-morning line keeps the pie line and adds a generated fragment of what the player showed her the day before, taken from the Present log. No new action.
-- **Same state, same line:** generated lines are cached by state plus what she remembers, so repetition still signals the loop.
-- **Fair comparison:** the rule-based version joins one written line per remembered item.
-- **Claim:** scale, not impossibility. Written reactions grow with every case; the model works from the same rules.
-- **Order unchanged:** human playtests for the rule-based baseline come first (Milestone 3).
-- **Parked:** "Tell Mira" (choosing journal facts to share). It adds menu load and has a weak in-story reason.
+**Order:** V1's discoverability fix comes first, so V2 is compared against a fair baseline; then V2. Human playtests stay in V1's next steps.
+
+**Why AI:** 105 reachable situations share 11 written reactions and 2 fallback lines, and none changes with player history; free questions multiply the cases again. The claim is scale, not impossibility: a model could work from the same rules, if the rules hold.
+
+**The plan: rules decide what Mira can say; the LLM only decides how she says it.** Only Mira uses an LLM. `world.json` stays the truth.
+- Three knowledge tiers. Always: who she is, personality, goals, public facts. Unlocked: clues, only after the player earns them (e.g. showing her the photo). Never: the answer, the reveal, the truth of the time loop. Locked and never-tier facts never go into her prompt.
+- A checker judges whether a reply hints at locked content (meaning, not keywords); on failure, regenerate or use a written line.
+- One conversation = 1 action, up to 5 lines.
+- V2 is a mode flag; V1 still plays as before.
+- Same state, same line: generated lines are cached by state, so repetition still signals the loop.
+
+**Paper test findings (2026-12-06/07, `tools/mira_chat.py`, 3 sessions, ~17 exchanges, one model):**
+- Held: never broke character or invented a fact under role-play, "are you an AI?" or direct questions.
+- Broke: the rule "you have a private reason… deflect" made her advertise the secret, unprompted, three times.
+- Surprise: keeping secrets out of the prompt didn't stop hints ("a cozy, never-ending sort of day"; pointing at the clock unasked). The keyword checker missed all of them and raised only false alarms.
+- Also: at the key moment she recited the written reaction word for word; repeated dodges (pie, snow) became a tell; the photo's text includes the ribbon, so unlocks must know what each clue already shows.
+
+**Changes for the build:** give her topics to talk about instead of a secret to hide; keep written lines for the key moments; replace keyword checks with a meaning check.
+
+**Test:** the same Gemini playtest agent plays V1 and V2, both personas, at least 3 runs per condition. Main measure shared with V1: how many day-2 actions are new. Also: discovery rate (photo shown to Mira, reveal reached), leak rate, invented-fact rate, actions spent talking.
+
+**Parked:** "she remembers" (a generated fragment of what you showed her, added to her next-morning line); "Tell Mira" (choosing journal facts to share); a troublemaker agent persona; preset topics vs free text (open question: would a normal player know what to type?).
