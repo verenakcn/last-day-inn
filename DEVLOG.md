@@ -111,3 +111,20 @@ The "Why" lines are the designer's own words. Decisions with full reasons live i
 - **Built:** `docs/reveal-browser.gif` (28 s, 960×540) now leads "What it looks like": the photo found, Mira's reaction, night in the Lobby, the four midnight steps and her "Morning… You still haven't tried the pie." It was captured from headless Chrome driving the real page through the same reveal path as `docs/reveal.tape`, and is captioned as built for human playtests. The terminal GIF moved to "Agentic workflow" as what the AI playtester sees, with a line that both versions run the same engine and `world.json`; the first line now says the game plays in a browser or the terminal.
 - **Learned:** the browser version shipped without the README showing it, so visitors still saw only the terminal, the version a friend's playtest found too hard to read.
 - **Why:** The browser version is how I want people to play the game now, so the README should show it first. A friend's playtest showed the terminal is hard to read. The art shows the place, the people and the reveal at a glance, so visitors can see what the game feels like before they read about it. I kept the terminal GIF because it's the same text the AI playtester reads.
+
+## 2026-12-06 · V2: test the riskiest part first
+
+**Context:** V2 plans to make Mira an LLM-driven character players can talk to freely.
+The full build touches the game loop, action economy, logging and agent tests.
+
+**Decision:** Before building V2 into the game, run a quick paper test with a
+standalone script (`tools/mira_chat.py`): chat with Mira directly and try to break her.
+
+**Why:**
+- The biggest risk is whether rules can keep an LLM character fair: no leaked clues,
+  no invented facts, no revealing the time loop. If that fails, the rest doesn't matter.
+- A standalone script answers that in about an hour, without touching V1.
+- Scoped to fit the time available; the full V2 build stays the next step.
+
+**What would change the plan:** If Mira holds up well, build V2 as a mode flag
+(spec in the V2 plan). If she leaks easily, design a stronger checker first.

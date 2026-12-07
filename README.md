@@ -102,6 +102,12 @@ Two steps, both with Mira:
 1. **She reacts.** When you show her something, an LLM writes her reply from what she knows. She can hint but never explain. The engine replaces any line that breaks her rules with a written one.
 2. **She remembers.** If she was by the clock at midnight, the next morning she still says her pie line, then adds a fragment of what you showed her the day before. The same situation always gets the same line, so repeated lines still give the loop away.
 
+## Status
+- **V1:** menu-based mystery + Gemini playtest agent (findings above).
+- **Next (V2):** let players talk to Mira freely while rules keep the mystery fair.
+  Currently testing the riskiest part first with a standalone chat script.
+  See `DEVLOG.md`.
+
 ## Run it
 
 Python 3.9+. Playing and testing need no packages.
