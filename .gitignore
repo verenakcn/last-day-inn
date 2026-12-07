@@ -21,3 +21,6 @@ reports/*dry-run*
 
 # Session handoff notes (local only)
 HANDOFF.md
+
+# Dry-run Mira chats (fake model)
+playtests/mira_chat/*dry-run*

@@ -112,6 +112,11 @@ The "Why" lines are the designer's own words. Decisions with full reasons live i
 - **Learned:** the browser version shipped without the README showing it, so visitors still saw only the terminal, the version a friend's playtest found too hard to read.
 - **Why:** The browser version is how I want people to play the game now, so the README should show it first. A friend's playtest showed the terminal is hard to read. The art shows the place, the people and the reveal at a glance, so visitors can see what the game feels like before they read about it. I kept the terminal GIF because it's the same text the AI playtester reads.
 
+## 2026-12-06 · Paper test tool: chat with an LLM-driven Mira
+- **Built:** `tools/mira_chat.py`, a standalone terminal chat with Mira on the same Gemini setup as the playtest agent. `--unlocked <clue ids>` decides which clues go into her prompt; locked clues and the secret never do. A keyword checker prints a WARNING after any reply that mentions a locked clue or the secret, without blocking it. Each session is saved to `playtests/mira_chat/`. No game files changed.
+- **Learned:** across three sessions Mira never broke character or invented a fact, even under role-play and "are you an AI?". But the rule meant to hide her secret made her advertise it, unprompted, three times ("my own reasons for being here are far more interesting, don't you think?"). And keeping the secret out of her prompt didn't stop her hinting at it: "a cozy, never-ending sort of day", "the ticking of that clock can start to play tricks on your mind". The keyword checker missed every hint and only raised false alarms. Clue overlap (the photo shows the ribbon) is fine for players, but the checker and the prompt need to know about it.
+- **Why:** The biggest risk in V2 is whether rules can keep an AI-driven Mira fair: no leaked clues, no invented facts, no revealing the time loop. If that fails, the rest of V2 doesn't matter. A small standalone script let me test it in about an hour without touching V1. I wanted to try breaking her myself with my own words and questions, and the warnings show failures instead of blocking them, because the failures are what I wanted to learn from.
+
 ## 2026-12-06 · V2: test the riskiest part first
 
 **Context:** V2 plans to make Mira an LLM-driven character players can talk to freely.
