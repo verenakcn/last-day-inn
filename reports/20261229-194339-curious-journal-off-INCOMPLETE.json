@@ -1,0 +1,118 @@
+{
+  "facts": {
+    "escaped_loop_1": false,
+    "evidence_found": [
+      "note",
+      "old_photo"
+    ],
+    "evidence_never_found": [
+      "blue_ribbon",
+      "clock_inscription",
+      "closing_notice"
+    ],
+    "evidence_found_but_never_shown": [],
+    "memory_trigger_hit": true,
+    "anomaly_shown": false,
+    "loops_played": 1,
+    "total_turns": 5,
+    "wasted_turns": [],
+    "unparsed_replies": 0,
+    "api_calls": 6,
+    "capped_at_max_actions": false,
+    "stopped_by_error": "ReadTimeout: The read operation timed out"
+  },
+  "run": {
+    "persona": "curious",
+    "journal": false,
+    "turns": [
+      {
+        "loop": 1,
+        "action": "examine:drawer",
+        "note": "A mysterious threat demands I investigate this strange place before the deadline.",
+        "result": "Under a folded spare blanket you find an old photograph, its corners soft with age.\n\nIt shows the innkeeper and a little girl with a blue ribbon, beside the clock.",
+        "parsed": true
+      },
+      {
+        "loop": 1,
+        "action": "move:lobby",
+        "note": "The photo suggests a connection to the clock, which I should keep in mind while exploring.",
+        "result": "Mira slips away, her scarf trailing behind her.\n\nThe innkeeper: a kind, tired man in a cardigan, who looks at his inn the way some people look at old friends.",
+        "parsed": true
+      },
+      {
+        "loop": 1,
+        "action": "present:old_photo>innkeeper",
+        "note": "I need to see how the innkeeper reacts to the photograph I found.",
+        "result": "\"That's me, believe it or not. And the little girl who lived here.\" He runs a thumb over the edge. \"Mira might know what became of her... she's been coming for years.\"",
+        "parsed": true
+      },
+      {
+        "loop": 1,
+        "action": "present:note>innkeeper",
+        "note": "The innkeeper is forthcoming, so I should ask about the note next to see if he's involved in the threat.",
+        "result": "\"Ah, that! It was tucked inside the clock when I wound it this morning. Had your name on it, so I slipped it under your door.\" He nods at the grandfather clock.\n\nMira: a fellow guest in a bright scarf, who moves around the inn as if she knows every creaky board.\n\nMira turns from the desk and smiles.\n\"You're new here. Try the pie tonight; it's the best thing about this place.\"",
+        "parsed": true
+      },
+      {
+        "loop": 1,
+        "action": "present:old_photo>mira",
+        "note": "The innkeeper placed the note, but his lack of concern is suspicious, so I want to hear what Mira thinks of the picture.",
+        "result": "Mira goes very quiet. She looks at the photo for a long time. \"I think,\" she says softly, \"it's time I told him something.\"",
+        "parsed": true
+      }
+    ],
+    "hypotheses": [],
+    "final_answer": null,
+    "api_calls": 6,
+    "capped": false,
+    "error": "ReadTimeout: The read operation timed out",
+    "transcript": [
+      {
+        "role": "user",
+        "content": "════════════════════════════════════════════\n                   MORNING\n════════════════════════════════════════════\n\nMorning · 2 actions left\n**GUEST ROOM**\n(A small room under the eaves. The radiator ticks, the quilt is heavy, and the frosted window looks down on a snowy garden.)\n\nYou wake under a heavy quilt. Grey winter light, the smell of coffee from downstairs. On the floor inside the door lies an envelope with your name on it. You open it. One line: \"Leave before midnight.\"\n\nNobody else is here.\n┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈\nYou carry: Handwritten note\n\nActions:\n1. Go to Lobby\n2. Examine Door\n3. Examine Bedside drawer\n4. Examine Window"
+      },
+      {
+        "role": "assistant",
+        "content": "NOTE: A mysterious threat demands I investigate this strange place before the deadline.\nCHOICE: 3"
+      },
+      {
+        "role": "user",
+        "content": "Morning · 1 action left\n**GUEST ROOM**\n\nUnder a folded spare blanket you find an old photograph, its corners soft with age.\n\nIt shows the innkeeper and a little girl with a blue ribbon, beside the clock.\n\nNobody else is here.\n┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈\nYou carry: Handwritten note, Old photo\n\nActions:\n1. Go to Lobby\n2. Examine Door\n3. ✓ Examine Bedside drawer\n4. Examine Window"
+      },
+      {
+        "role": "assistant",
+        "content": "NOTE: The photo suggests a connection to the clock, which I should keep in mind while exploring.\nCHOICE: 1"
+      },
+      {
+        "role": "user",
+        "content": "Afternoon · 2 actions left\n**LOBBY**\n(The heart of the inn: a worn rug, a wooden desk, a window full of snow, and a tall grandfather clock that ticks a little louder than it should.)\n\nMira slips away, her scarf trailing behind her.\n\nThe innkeeper: a kind, tired man in a cardigan, who looks at his inn the way some people look at old friends.\n\nHere: The innkeeper is behind the reception desk, polishing the bell.\n┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈\nYou carry: Handwritten note, Old photo\n\nActions:\n1. Go to Guest Room\n2. Go to Garden\n3. Examine Grandfather clock\n4. Examine Reception desk\n5. Examine Front door\n6. Show Handwritten note to Innkeeper\n7. Show Old photo to Innkeeper"
+      },
+      {
+        "role": "assistant",
+        "content": "NOTE: I need to see how the innkeeper reacts to the photograph I found.\nCHOICE: 7"
+      },
+      {
+        "role": "user",
+        "content": "Afternoon · 1 action left\n**LOBBY**\n\n\"That's me, believe it or not. And the little girl who lived here.\" He runs a thumb over the edge. \"Mira might know what became of her... she's been coming for years.\"\n\nHere: The innkeeper is behind the reception desk, polishing the bell.\n┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈\nYou carry: Handwritten note, Old photo\n\nActions:\n1. Go to Guest Room\n2. Go to Garden\n3. Examine Grandfather clock\n4. Examine Reception desk\n5. Examine Front door\n6. Show Handwritten note to Innkeeper\n7. ✓ Show Old photo to Innkeeper"
+      },
+      {
+        "role": "assistant",
+        "content": "NOTE: The innkeeper is forthcoming, so I should ask about the note next to see if he's involved in the threat.\nCHOICE: 6"
+      },
+      {
+        "role": "user",
+        "content": "Evening · 2 actions left\n**LOBBY**\n\n\"Ah, that! It was tucked inside the clock when I wound it this morning. Had your name on it, so I slipped it under your door.\" He nods at the grandfather clock.\n\nMira: a fellow guest in a bright scarf, who moves around the inn as if she knows every creaky board.\n\nMira turns from the desk and smiles.\n\"You're new here. Try the pie tonight; it's the best thing about this place.\"\n\nHere: The innkeeper is cutting slices of pie by the fire. Mira sits by the fire with a cup of tea.\n┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈\nYou carry: Handwritten note, Old photo\n\nActions:\n1. Go to Guest Room\n2. Go to Garden\n3. Examine Grandfather clock\n4. Examine Reception desk\n5. Examine Front door\n6. Examine Pie\n7. ✓ Show Handwritten note to Innkeeper\n8. Show Handwritten note to Mira\n9. ✓ Show Old photo to Innkeeper\n10. Show Old photo to Mira"
+      },
+      {
+        "role": "assistant",
+        "content": "NOTE: The innkeeper placed the note, but his lack of concern is suspicious, so I want to hear what Mira thinks of the picture.\nCHOICE: 10"
+      },
+      {
+        "role": "user",
+        "content": "Evening · 1 action left\n**LOBBY**\n\nMira goes very quiet. She looks at the photo for a long time. \"I think,\" she says softly, \"it's time I told him something.\"\n\nHere: The innkeeper is cutting slices of pie by the fire. Mira sits by the fire with a cup of tea.\n┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈\nYou carry: Handwritten note, Old photo\n\nActions:\n1. Go to Guest Room\n2. Go to Garden\n3. Examine Grandfather clock\n4. Examine Reception desk\n5. Examine Front door\n6. Examine Pie\n7. ✓ Show Handwritten note to Innkeeper\n8. Show Handwritten note to Mira\n9. ✓ Show Old photo to Innkeeper\n10. ✓ Show Old photo to Mira"
+      }
+    ],
+    "ended": null,
+    "model": "gemini: gemini-3.1-flash-lite"
+  }
+}

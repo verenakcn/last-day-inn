@@ -1,0 +1,90 @@
+{
+  "facts": {
+    "escaped_loop_1": false,
+    "evidence_found": [
+      "note"
+    ],
+    "evidence_never_found": [
+      "blue_ribbon",
+      "clock_inscription",
+      "closing_notice",
+      "old_photo"
+    ],
+    "evidence_found_but_never_shown": [
+      "note"
+    ],
+    "memory_trigger_hit": false,
+    "anomaly_shown": false,
+    "loops_played": 1,
+    "total_turns": 3,
+    "wasted_turns": [],
+    "unparsed_replies": 0,
+    "api_calls": 4,
+    "capped_at_max_actions": false,
+    "stopped_by_error": "ReadTimeout: The read operation timed out"
+  },
+  "run": {
+    "persona": "escape",
+    "journal": false,
+    "turns": [
+      {
+        "loop": 1,
+        "action": "move:lobby",
+        "note": "The note suggests I need to depart immediately, so heading for the exit is the priority.",
+        "result": "The innkeeper: a kind, tired man in a cardigan, who looks at his inn the way some people look at old friends.\n\nMira: a fellow guest in a bright scarf, who moves around the inn as if she knows every creaky board.\n\nMira turns from the desk and smiles.\n\"You're new here. Try the pie tonight; it's the best thing about this place.\"",
+        "parsed": true
+      },
+      {
+        "loop": 1,
+        "action": "examine:front_door",
+        "note": "The front door is my path out, so I need to see if it allows me to leave.",
+        "result": "Snow is banked halfway up the glass. Nobody is leaving this way until tomorrow.\n\nMira slips away, her scarf trailing behind her.",
+        "parsed": true
+      },
+      {
+        "loop": 1,
+        "action": "move:garden",
+        "note": "Since the front door is blocked by snow, I need to check the garden for an alternate route.",
+        "result": "",
+        "parsed": true
+      }
+    ],
+    "hypotheses": [],
+    "final_answer": null,
+    "api_calls": 4,
+    "capped": false,
+    "error": "ReadTimeout: The read operation timed out",
+    "transcript": [
+      {
+        "role": "user",
+        "content": "════════════════════════════════════════════\n                   MORNING\n════════════════════════════════════════════\n\nMorning · 2 actions left\n**GUEST ROOM**\n(A small room under the eaves. The radiator ticks, the quilt is heavy, and the frosted window looks down on a snowy garden.)\n\nYou wake under a heavy quilt. Grey winter light, the smell of coffee from downstairs. On the floor inside the door lies an envelope with your name on it. You open it. One line: \"Leave before midnight.\"\n\nNobody else is here.\n┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈\nYou carry: Handwritten note\n\nActions:\n1. Go to Lobby\n2. Examine Door\n3. Examine Bedside drawer\n4. Examine Window"
+      },
+      {
+        "role": "assistant",
+        "content": "NOTE: The note suggests I need to depart immediately, so heading for the exit is the priority.\nCHOICE: 1"
+      },
+      {
+        "role": "user",
+        "content": "Morning · 1 action left\n**LOBBY**\n(The heart of the inn: a worn rug, a wooden desk, a window full of snow, and a tall grandfather clock that ticks a little louder than it should.)\n\nThe innkeeper: a kind, tired man in a cardigan, who looks at his inn the way some people look at old friends.\n\nMira: a fellow guest in a bright scarf, who moves around the inn as if she knows every creaky board.\n\nMira turns from the desk and smiles.\n\"You're new here. Try the pie tonight; it's the best thing about this place.\"\n\nHere: The innkeeper is winding the grandfather clock, humming to himself. Mira leans on the reception desk, watching the snow.\n┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈\nYou carry: Handwritten note\n\nActions:\n1. Go to Guest Room\n2. Go to Garden\n3. Examine Grandfather clock\n4. Examine Reception desk\n5. Examine Front door\n6. Show Handwritten note to Innkeeper\n7. Show Handwritten note to Mira"
+      },
+      {
+        "role": "assistant",
+        "content": "NOTE: The front door is my path out, so I need to see if it allows me to leave.\nCHOICE: 5"
+      },
+      {
+        "role": "user",
+        "content": "Afternoon · 2 actions left\n**LOBBY**\n\nSnow is banked halfway up the glass. Nobody is leaving this way until tomorrow.\n\nMira slips away, her scarf trailing behind her.\n\nHere: The innkeeper is behind the reception desk, polishing the bell.\n┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈\nYou carry: Handwritten note\n\nActions:\n1. Go to Guest Room\n2. Go to Garden\n3. Examine Grandfather clock\n4. Examine Reception desk\n5. ✓ Examine Front door\n6. Show Handwritten note to Innkeeper"
+      },
+      {
+        "role": "assistant",
+        "content": "NOTE: Since the front door is blocked by snow, I need to check the garden for an alternate route.\nCHOICE: 2"
+      },
+      {
+        "role": "user",
+        "content": "Afternoon · 1 action left\n**GARDEN**\n(A walled garden asleep under snow: a hedge, a few stubborn bushes, terracotta flowerpots, and an iron back gate.)\n\nHere: Mira is wandering the garden, brushing snow off the hedge.\n┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈\nYou carry: Handwritten note\n\nActions:\n1. ✓ Go to Lobby\n2. Examine Back gate\n3. Examine Bush\n4. Examine Flowerpot\n5. Show Handwritten note to Mira"
+      }
+    ],
+    "ended": null,
+    "model": "gemini: gemini-3.1-flash-lite"
+  }
+}
