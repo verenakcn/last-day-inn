@@ -3,9 +3,9 @@
 A tiny time-loop mystery about curiosity: can a game make players want to investigate on their own, with the player, not the AI, solving it? V1 is built and tested; V2 is being tested before it's built. Play it in a browser or in the terminal.
 
 - **V1 (built and tested):** the day resets at midnight, and you wake up to the same morning. The question is whether that first reset makes players curious enough to replay the day and work out what's happening. A menu-based mystery: 3 rooms, 2 characters (the innkeeper and Mira, a guest who knows the inn suspiciously well), 5 clues, 8 actions a day. The innkeeper wished today would never end, and the clock made it so.
-- **V1 finding:** every AI playtester worked out the time loop after the first reset (9 of 9), but only 5 of 9 reached the reveal. Recent runs that missed never showed Mira the photo: the problem is discoverability, not timing. Whether it's compelling enough to replay still needs human players.
+- **V1 finding:** every AI playtester worked out the time loop after the first reset (17 of 17), but only 9 of 17 reached the reveal. Two hints pointing players to Mira didn't raise that (2 of 4 runs before, 2 of 4 with each hint). They did send players to her, but she often leaves the room just as they go looking. Whether it's compelling enough to replay still needs human players.
 - **V2 (first test done):** can talking freely to a character open up new ways to investigate, while the mystery stays fair? A quick test before building: Mira never broke character or invented a fact, but telling her to hide a secret made her advertise it.
-- **Now:** fix V1's discoverability first, so V2 has a fair baseline; then build V2. See [Next](#next-v2-talk-to-mira-freely).
+- **Now:** V1's playtest rounds are done, with Mira's schedule left as a known issue; next, build V2. See [Next](#next-v2-talk-to-mira-freely).
 - **My role:** solo. I designed the rules, the story and the tests, and made the design calls from the results; I wrote the key lines (the note, the photo, Mira's pie lines). Claude drafted the rest of the dialogue (marked as drafts in `world.json`) and wrote the code. Core game and AI playtests in two days, then a browser version with art.
 - **Focus:** systems and narrative design, agentic playtesting, UX for low cognitive load, Python prototyping.
 
@@ -44,8 +44,8 @@ flowchart LR
 
 - The playtest agent is Gemini 3.1 Flash-Lite, with a curious and an escape persona, each with the journal on and off.
 - It gets the same text as a player through one `observe()` / `actions()` / `act()` interface; only its menu isn't grouped. It never sees `world.json`, the design doc, CLAUDE.md or the DEVLOG.
-- 49 unit tests and a `--dry-run` (fake model, 0 API calls) check changes.
-- API use so far (V1 playtests): 446 recorded model calls (retries not counted) and about 1.2 M input and 16 K output tokens (estimated). No Claude calls.
+- 50 unit tests and a `--dry-run` (fake model, 0 API calls) check changes.
+- API use so far (V1 playtests): 632 recorded model calls (retries not counted) and about 1.6 M input and 23 K output tokens (estimated). No Claude calls.
 
 ![The reveal in the terminal: show Mira the old photo, wait by the clock until midnight, wake up, and she remembers](docs/reveal.gif)
 
@@ -53,7 +53,10 @@ What the AI playtester sees: the same game as plain text. Trimmed to the reveal 
 
 ## How I tested
 
-A run is one finished game by the AI agent, saved as a report: 19 in all, plus 5 that stopped on API errors and aren't counted. A round is 4 runs (both personas, journal on and off). Headline numbers use 9 runs: [round 1](reports/20261102-010947-aggregate.md), [round 2](reports/20261102-222613-aggregate.md) and one extra run (see Limits). The ribbon count uses all 19.
+A run is one finished game by the AI agent, saved as a report: 27 in all, plus 8 that stopped on API errors and aren't counted. A round is 4 runs (both personas, journal on and off). **4 runs per round is a small sample: a difference of one run can be chance.**
+
+- **November batch, 19 runs.** Its headline numbers use 9 of them: [round 1](reports/20261102-010947-aggregate.md), [round 2](reports/20261102-222613-aggregate.md) and one extra run (see Limits).
+- **December batch, 8 runs:** one round for each photo hint, [test 1](reports/20261229-195052-aggregate.md) and [test 2](reports/20261229-222917-aggregate.md).
 
 ## What changed after testing
 
@@ -63,34 +66,34 @@ A run is one finished game by the AI agent, saved as a report: 19 in all, plus 5
 | 2 | Still a dead end | A child's scratched star on it | **Backfired:** agent notes about the clock door 4 → 9 | 1 / 1 | [before](https://github.com/verenakcn/last-day-inn/commit/9a0014c) · [after](https://github.com/verenakcn/last-day-inn/commit/4ab5681) |
 | 3 | Still pulled attention | Door removed | Agent notes about the clock door 2 → 0 (curious), 4 → 0 (escape) | 2 / 2 | [before](https://github.com/verenakcn/last-day-inn/commit/f937d34) · [after](https://github.com/verenakcn/last-day-inn/commit/e1bc6d1) |
 | 4 | *My playtest:* abrupt midnight, dense screen | Midnight warning and fade; one screen order | Runs that showed Mira the photo too late (day 3): 2 → 0 | 4 / 4 | [dc9ad13](https://github.com/verenakcn/last-day-inn/commit/dc9ad13) |
+| 5 | Players find the photo but don't show it to Mira | Hint 1, the innkeeper: "Mira might know what became of her... she's been coming for years." | **No gain:** photo shown to Mira 2 → 2 of 4, reveal 2 → 2 of 4 | 4 / 4 | [9d17794](https://github.com/verenakcn/last-day-inn/commit/9d17794) |
+| 6 | Players went to the Garden for Mira and missed her (3 of 4 in hint 1) | Hint 2: "She's always here for the evening pie." | **Reveal didn't improve:** 2 → 2 of 4. Photo shown to Mira 2 → 3 of 4; still missed her in the Garden 3 → 2 of 4 | 4 / 4 | [7eb999b](https://github.com/verenakcn/last-day-inn/commit/7eb999b) |
 
-*Notes about the clock door include its star, not the front door. In rows 1–2 the agent was still partly told about loops.*
+*Notes about the clock door include its star, not the front door. In rows 1–2 the agent was still partly told about loops. Row 5 compares with round 2; some room text also changed in between, to match the art. The test 2 aggregate says "Trigger hit: no" for one run that did show Mira the photo, a reporting bug ([DEVLOG](DEVLOG.md)); row 6 counts the moves.*
 
 ## What I learned
 
-1. The loop is inferable, and the reset changes how players investigate. All 9 runs named a time loop after the first reset, including round 1, whose reset prompt had no loop wording ([94193bb](https://github.com/verenakcn/last-day-inn/commit/94193bb)). In the 13 runs with no loop hint, 61% of day-2 actions were new, and all 13 tested an idea from day 1 (my reading of its notes).
+1. The loop is inferable, and the reset changes how players investigate. All 17 runs (9 in November, 8 in December) named a time loop after the first reset, including round 1, whose reset prompt had no loop wording ([94193bb](https://github.com/verenakcn/last-day-inn/commit/94193bb)). In the 13 November runs with no loop hint, 61% of day-2 actions were new, and all 13 tested an idea from day 1 (my reading of its notes).
    *Caveat: the agent can't quit, so playing on doesn't prove it wants to.*
-2. Since fix 4, discoverability is the bottleneck, not timing. 5 of 9 runs reached the reveal: 2 of 4 in each round, plus the extra run. Before fix 4, both runs that missed showed Mira the photo on day 3, too late. After it, neither showed her the photo. The journal isn't required: one run in each round reached the reveal with it off.
+2. A hint can send players to a character, but she has to be there. 9 of 17 runs reached the reveal: 2 of 4 in every round, plus the extra run. In round 2, both runs that missed never showed Mira the photo. With hint 2, all 3 players who found the photo showed it to her the same day they showed the innkeeper, but one found it only on day 3, too late, and the fourth never found it. The logs also showed a schedule problem: Mira changes rooms just as players go looking for her. That's a known issue for later. The journal isn't required: 3 of the 4 rounds had a run that reached the reveal with it off.
 3. Point clues at a person or a question, not at an object that looks interactive. In fix 2, a clue on the door raised clock-door notes from 4 to 9.
 4. Keep the agent's view identical to a player's, and take facts from the log. The first 6 finished runs were hinted, including those for fixes 1–2. They saw a "Loop" number on screen, and each reset said "A new loop seems to have started". Reports count facts from the game log; the agent's notes only show what it understood.
-5. Being available isn't the same as being noticed. No run examined the bush with the blue ribbon (0 of 19), though "Examine Bush" was on the menu in most runs.
-6. AI playtests show what players do and conclude, not how it feels. All 9 final theories read grief, ghosts, purgatory, loss or regret into the story, though no game line uses those words. An early hint of the story's melancholy, or the model's habit? Only human players can tell.
+5. Being available isn't the same as being noticed. In the November batch, no run examined the bush with the blue ribbon (0 of 19), though "Examine Bush" was on the menu in most runs. In the December batch 2 of 8 did, both while searching the Garden for Mira (2 of 27 overall).
+6. AI playtests show what players do and conclude, not how it feels. All 9 final theories in the November headline runs read grief, ghosts, purgatory, loss or regret into the story, though no game line uses those words. An early hint of the story's melancholy, or the model's habit? Only human players can tell.
 
 ## Limits and next steps
 
 Limits of the evidence:
-- Small samples: 1–2 runs per condition on the new screen layout.
-- A third round was cut short: 1 run finished (the extra run above), and 4 stopped on API errors.
-- One model: all 24 live runs, finished or not, used Gemini 3.1 Flash-Lite.
+- Small samples: each round is 4 runs, one per condition, so 2 of 4 against 3 of 4 is a hint, not proof.
+- A third November round was cut short: 1 run finished (the extra run above), and 4 stopped on API errors.
+- One model: all 35 live runs, finished or not, used Gemini 3.1 Flash-Lite.
 - Personas shape results: the curious persona is told to "show evidence to everyone", which is what triggers the reveal.
 - AI players, plus one human who knows the story. The agent also knows time-loop stories.
 
 Next steps:
-1. Fix discoverability: a character nudges players to show Mira the photo.
+1. Build V2, compared against V1 as it is now.
 2. Human playtests with fresh players, on the core question and the reveal.
-3. More runs, and a Claude comparison (`--provider claude`, paid).
-
-V1's discoverability fix comes first, so V2 is compared against a fair baseline; then V2.
+3. Later: Mira's schedule, so she doesn't leave just as players go looking for her; more runs, and a Claude comparison (`--provider claude`, paid).
 
 ## Next: V2, talk to Mira freely
 
@@ -121,7 +124,7 @@ Python 3.9+. Playing and testing need no packages.
 git clone https://github.com/verenakcn/last-day-inn.git && cd last-day-inn
 python3 play.py                 # play in the terminal (add --no-journal for journal off)
 python3 serve.py                # play in a browser at http://localhost:8000
-python3 -m unittest             # 49 tests, no API calls
+python3 -m unittest             # 50 tests, no API calls
 python3 agent.py --dry-run      # AI playtester with a fake model, 0 API calls
 ```
 
