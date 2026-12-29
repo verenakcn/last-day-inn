@@ -419,8 +419,8 @@
       "evidence": "old_photo", "target": "innkeeper", "conditions": {},
       "intent": "Nostalgic about the girl; does not connect her to Mira.",
       "draft": true,
-      "text": "\"That's me, believe it or not. And the little girl who lived here.\" He runs a thumb over the edge. \"Mira might know what became of her... she's been coming for years.\"",
-      "display": { "speech": "That's me, believe it or not. And the little girl who lived here. Mira might know what became of her... she's been coming for years.", "narration": "He runs a thumb over the edge." },
+      "text": "\"That's me, with the little girl who lived here.\" He runs a thumb over the edge. \"Mira might know what became of her. She's always here for the evening pie.\"",
+      "display": { "speech": "That's me, with the little girl who lived here. Mira might know what became of her. She's always here for the evening pie.", "narration": "He runs a thumb over the edge." },
       "journal_fact": "The innkeeper doesn't know what became of the girl in the photo.",
       "effects": []
     },
