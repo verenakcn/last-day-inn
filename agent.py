@@ -84,6 +84,27 @@ def to_gemini(messages):
             for m in messages]
 
 
+def is_temporary(error):
+    """True if the same Gemini request may work a minute later."""
+    # A per-day quota is not temporary: waiting a minute won't help, so stop at once.
+    if "per day" in str(error):
+        return False
+    # 429 = over the free-tier rate, 503/504 = Google overloaded or timed out. A request that gets no
+    # answer in time has no code: it raises ReadTimeout, ConnectTimeout, etc. (seen 2026-12-29).
+    return getattr(error, "code", None) in (429, 503, 504) or type(error).__name__.endswith("Timeout")
+
+
+def with_retries(call, tries=5, wait=60, sleep=time.sleep):
+    """Returns call(), trying again after a temporary error. The last error is raised."""
+    for attempt in range(tries):
+        try:
+            return call()
+        except Exception as e:
+            if attempt == tries - 1 or not is_temporary(e):
+                raise
+            sleep(wait)
+
+
 def gemini_model():
     """Returns ask(system, messages) -> text, using Google's google-genai SDK.
     Needs GEMINI_API_KEY in .env; GEMINI_MODEL overrides the model name."""
@@ -95,25 +116,20 @@ def gemini_model():
     # Free tier: gemini-3.8-flash never answered and gemini-3.5-flash caps at 20 requests a day;
     # gemini-3.1-flash-lite handled ~300 a day (2026-11-02).
     model = os.environ.get("GEMINI_MODEL", GEMINI_DEFAULT)
-    # Free tier allows 5 requests per minute: space calls out, and wait out a 429 or 503 if one happens.
+    # Free tier allows 5 requests per minute: space calls out. with_retries waits out temporary errors.
     gap = float(os.environ.get("GEMINI_SECONDS_BETWEEN_CALLS", "13"))
     last = [0.0]
 
     def ask(system, messages):
-        for attempt in range(5):
+        def call():
             time.sleep(max(0.0, last[0] + gap - time.time()))
             last[0] = time.time()
-            try:
-                response = client.models.generate_content(
-                    model=model, contents=to_gemini(messages),
-                    config=types.GenerateContentConfig(system_instruction=system))
-                return "".join(p.text for p in response.candidates[0].content.parts if p.text)
-            except (genai.errors.ClientError, genai.errors.ServerError) as e:
-                # 429 = over the free-tier rate, 503/504 = Google overloaded or timed out: all temporary.
-                # A per-day quota is not: waiting a minute won't help, so stop at once.
-                if e.code not in (429, 503, 504) or attempt == 4 or "per day" in str(e):
-                    raise
-                time.sleep(60)
+            response = client.models.generate_content(
+                model=model, contents=to_gemini(messages),
+                config=types.GenerateContentConfig(system_instruction=system))
+            return "".join(p.text for p in response.candidates[0].content.parts if p.text)
+
+        return with_retries(call)
 
     return ask
 

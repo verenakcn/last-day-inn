@@ -7,7 +7,7 @@ import tempfile
 
 import json
 
-from agent import aggregate_md, facts, fake_model, interview, play, report_md, save_report, to_gemini
+from agent import aggregate_md, facts, fake_model, interview, play, report_md, save_report, to_gemini, with_retries
 from engine import Game
 
 
@@ -143,6 +143,38 @@ class AgentRun(unittest.TestCase):
         msgs = [{"role": "user", "content": "hi"}, {"role": "assistant", "content": "CHOICE: 1"}]
         self.assertEqual(to_gemini(msgs), [{"role": "user", "parts": [{"text": "hi"}]},
                                            {"role": "model", "parts": [{"text": "CHOICE: 1"}]}])
+
+    def test_timeouts_are_retried_but_other_errors_are_not(self):
+        class ReadTimeout(Exception):  # same name as the real one, so the test needs no packages
+            pass
+
+        def failing(error, times):
+            calls = []
+
+            def call():
+                calls.append(1)
+                if len(calls) <= times:
+                    raise error
+                return "ok"
+            return calls, call
+
+        waits = []
+        calls, call = failing(ReadTimeout("The read operation timed out"), 2)
+        self.assertEqual(with_retries(call, sleep=waits.append), "ok")
+        self.assertEqual((len(calls), waits), (3, [60, 60]))
+
+        calls, call = failing(ReadTimeout("The read operation timed out"), 99)  # gives up after 5 tries
+        self.assertRaises(ReadTimeout, with_retries, call, sleep=waits.append)
+        self.assertEqual(len(calls), 5)
+
+        over_rate, over_day = RuntimeError("slow down"), RuntimeError("quota per day exceeded")
+        over_rate.code = over_day.code = 429
+        calls, call = failing(over_rate, 1)
+        self.assertEqual(with_retries(call, sleep=waits.append), "ok")
+        for error in (over_day, ValueError("a bug")):  # waiting won't help: stop at once
+            calls, call = failing(error, 1)
+            self.assertRaises(type(error), with_retries, call, sleep=waits.append)
+            self.assertEqual(len(calls), 1)
 
     def test_bad_reply_falls_back_to_first_action(self):
         game = Game()
