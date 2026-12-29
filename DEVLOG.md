@@ -133,3 +133,19 @@ standalone script (`tools/mira_chat.py`): chat with Mira directly and try to bre
 
 **What would change the plan:** If Mira holds up well, build V2 as a mode flag
 (spec in the V2 plan). If she leaks easily, design a stronger checker first.
+
+## 2026-12-29 · Photo hint tests 1 and 2: the last V1 round
+- **Built:** two versions of the innkeeper's reply to the old photo, each tested with one 4-run round (both personas, journal on and off). Test 1 (`9d17794`): "Mira might know what became of her... she's been coming for years." Test 2 (`7eb999b`): "Mira might know what became of her. She's always here for the evening pie." Also a retry for Gemini timeouts in `agent.py` (`f248b5d`): 3 runs in test 1 stopped on timeouts and were left out, and that round's aggregate was rebuilt from its 4 finished runs.
+- **Results** (runs out of 4; round 2 is 2026-11-02, the last full round before the hints):
+
+| | Round 2 | Test 1 | Test 2 |
+|---|---|---|---|
+| Photo shown to Mira | 2 (both day 2) | 2 (day 1, day 2) | 3 (day 1, day 1, day 3) |
+| Reveal reached | 2 | 2 | 2 |
+| Went to the Garden for Mira and missed her | 0 | 3 | 2 |
+
+- **Learned:** neither hint raised the number of reveals. The line does send players to Mira: "The innkeeper mentioned Mira knows about the girl in the photo, so I should see if she is nearby." In test 2 all 3 players who found the photo showed it to her the same day they showed the innkeeper (2 of 4 in test 1). The two misses in test 2 are different problems: one escape player never opened the drawer, and the other found the photo only on day 3, too late for another morning. 4 runs per round is a small sample, so 2 → 3 could be chance; some room text also changed between round 2 and test 1 to match the art.
+- **Known issue, for later: Mira leaves just as players go looking for her.** Taking the photo and walking to the Lobby uses the whole morning, so she leaves for the Garden as the player arrives. Showing the innkeeper the photo and walking to the Garden uses the whole afternoon, so she is back in the Lobby when the player gets there. The evening line didn't stop this: 2 of the 3 players who heard it still went to the Garden first. One wrote in test 1: "Mira keeps slipping away before I can talk to her." The schedule is unchanged.
+- **Known issue, reports:** when the photo is shown to Mira with the last action of a day, the report says "Memory trigger hit: no", because it reads the state after the reset. Only `20261229-221452-curious-journal-off` is affected (and its aggregate); the game itself behaved correctly. The counts above come from the moves.
+- **Also:** the blue ribbon was found for the first time, once in each test, by players searching the Garden after missing Mira.
+- **Why:** (designer to add)
